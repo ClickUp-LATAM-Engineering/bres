@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClickUp Partner Feedback — LATAM</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0f14;--surface:#17171f;--surface2:#1e1e28;
+  --border:rgba(123,104,238,0.15);--border2:rgba(123,104,238,0.3);
+  --purple:#7b68ee;--pink:#ff02f0;--green:#2ecc71;--red:#e74c3c;
+  --text:#f0eeff;--text2:#9490b8;--text3:#5a5680;
+  --font:'DM Sans',sans-serif
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:var(--font);padding:0;margin:0;min-height:100vh}
+.site-header{background:var(--surface);border-bottom:0.5px solid var(--border);padding:1.25rem 2rem;display:flex;align-items:center;gap:12px}
+.cu-badge{background:var(--purple);border-radius:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0}
+.header-text h1{font-size:1rem;font-weight:600;color:var(--text);letter-spacing:-0.01em}
+.header-text p{font-size:12px;color:var(--text2);margin-top:2px}
+.lang-toggle{margin-left:auto;display:flex;gap:6px;align-items:center}.lang-toggle-label{font-size:11px;color:var(--text3);margin-right:4px;white-space:nowrap}
+.lang-btn{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:8px 18px;font-family:var(--font);font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;transition:all 0.2s;letter-spacing:0.03em}.lang-btn:hover{background:rgba(123,104,238,0.15);color:var(--text);border-color:var(--purple)}
+.lang-btn.active{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 0 12px rgba(123,104,238,0.4)}
+.main{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+.progress-wrap{margin-bottom:2rem}
+.progress-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:6px}
+.progress-bar{background:var(--surface2);border-radius:20px;height:3px;overflow:hidden}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:20px;transition:width 0.5s ease;width:0}
+.form-section{display:none;animation:fadeIn 0.3s ease}
+.form-section.visible{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-header{margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--border)}
+.section-tag{font-size:10px;font-weight:500;color:var(--purple);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
+.section-title{font-size:1.1rem;font-weight:500;color:var(--text);margin-bottom:4px}
+.section-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.role-notice{background:rgba(123,104,238,0.08);border:0.5px solid rgba(123,104,238,0.2);border-radius:8px;padding:0.75rem 1rem;font-size:12px;color:var(--text2);margin-bottom:1.5rem;line-height:1.6;display:none}
+.question{margin-bottom:1.75rem}
+.question-label{font-size:13px;font-weight:500;color:var(--text);margin-bottom:8px;line-height:1.5}
+.question-hint{font-size:11px;color:var(--text3);margin-bottom:8px}
+.required-mark{color:var(--pink);margin-left:2px}
+select,input[type=text],textarea{background:var(--surface2);border:0.5px solid var(--border2);border-radius:8px;padding:10px 14px;font-family:var(--font);font-size:13px;color:var(--text);outline:none;transition:border-color 0.2s;width:100%;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239490b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+select option{background:#1e1e28;color:var(--text)}
+select:focus,textarea:focus{border-color:var(--purple)}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+.stars-wrap{display:flex;flex-direction:column;gap:10px}
+.star-row{display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:8px;padding:10px 14px}
+.star-row-label{font-size:12px;color:var(--text2);flex:1}
+.stars{display:flex;gap:4px}
+.star{font-size:20px;cursor:pointer;color:var(--text3);transition:color 0.12s;user-select:none;line-height:1}
+.multi-opts{display:flex;flex-wrap:wrap;gap:8px}
+.multi-opt{display:flex;align-items:center;gap:6px;background:var(--surface2);border:0.5px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer;transition:all 0.15s;font-size:12px;color:var(--text2)}
+.multi-opt:hover{border-color:var(--border2);color:var(--text)}
+.multi-opt.selected{background:rgba(123,104,238,0.15);border-color:var(--purple);color:var(--text)}
+.multi-opt input{display:none}
+.divider{height:0.5px;background:var(--border);margin:2rem 0}
+.nav-wrap{display:flex;justify-content:space-between;align-items:center;margin-top:2rem}
+.btn-back{background:transparent;border:0.5px solid var(--border2);border-radius:8px;padding:10px 24px;font-family:var(--font);font-size:13px;color:var(--text2);cursor:pointer;transition:all 0.2s}
+.btn-back:hover{border-color:var(--purple);color:var(--text)}
+.btn-next,.btn-submit{background:linear-gradient(135deg,var(--purple),var(--pink));border:none;border-radius:8px;padding:10px 32px;font-family:var(--font);font-size:13px;font-weight:500;color:#fff;cursor:pointer;transition:opacity 0.2s,transform 0.1s}
+.btn-next:hover,.btn-submit:hover{opacity:0.88}
+.btn-next:active,.btn-submit:active{transform:scale(0.97)}
+.val-msg{font-size:11px;color:var(--red);margin-top:8px;display:none}
+.success-wrap{text-align:center;padding:4rem 2rem;display:none}
+.success-icon{font-size:3rem;color:var(--green);margin-bottom:1rem}
+.success-wrap h2{font-size:1.3rem;font-weight:500;color:var(--text);margin-bottom:0.5rem}
+.success-wrap p{font-size:13px;color:var(--text2);line-height:1.7;margin-top:0.5rem}
+</style>
+</head>
+<body>
+
+<div class="site-header" style="flex-direction:column;align-items:flex-start;gap:10px">
+  <div style="display:flex;align-items:center;gap:12px;width:100%"><div class="cu-badge" style="background:linear-gradient(135deg,#7b68ee,#ff02f0)"></div>
+  <div class="header-text">
+    <h1 id="h-title">Partner Feedback — LATAM H2 2027</h1>
+    <p id="h-sub">Your input shapes our support strategy for the rest of the year</p>
+  </div>
+  </div><div class="lang-toggle" style="margin-left:0;margin-top:0"><span class="lang-toggle-label" style="font-size:12px;color:var(--text2);font-weight:500">Please choose your language</span>
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="prog-label">Getting started</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+
+  <div id="form-wrap">
+
+    <!-- SECTION 0 -->
+    <div class="form-section visible" id="sec-0">
+      <div class="section-header">
+        <div class="section-tag" id="s0-tag">About you</div>
+        <div class="section-title" id="s0-title">Let's start with a few basics</div>
+        <div class="section-desc" id="s0-desc">This survey is anonymous. We only collect your market segment and role so we can tailor the questions to what is most relevant for you. Your responses go directly to Gerardo Díaz, Líder Técnico LATAM, and will shape the H2 support plan.</div>
+      </div>
+      <div class="question">
+        <div class="question-label" id="q-market-label">Your market segment <span class="required-mark">*</span></div>
+        <select id="q-market"></select>
+      </div>
+      <div class="question">
+        <div class="question-label" id="q-role-label">Your role at your firm <span class="required-mark">*</span></div>
+        <div class="question-hint" id="q-role-hint">We will tailor the questions based on your role</div>
+        <select id="q-role" onchange="onRoleChange()"></select>
+      </div>
+      <div class="role-notice" id="role-notice"></div>
+      <div class="val-msg" id="val-0">Please select your market segment and role before continuing.</div>
+      <div class="nav-wrap"><div></div><button class="btn-next" onclick="nextSection(0)" id="btn-next-0">Continue →</button></div>
+    </div>
+
+    <!-- SECTION 1: PRICING -->
+    <div class="form-section" id="sec-1">
+      <div class="section-header">
+        <div class="section-tag" id="s1-tag">Layer 1</div>
+        <div class="section-title" id="s1-title">Pricing &amp; deal economics</div>
+        <div class="section-desc" id="s1-desc">Help us understand how pricing affects your ability to close deals in your market.</div>
+      </div>
+      <div class="question"><div class="question-label" id="q1-1-label">When a deal does not close, how often is price the primary reason? <span class="required-mark">*</span></div><select id="q1-1"></select></div>
+      <div class="question"><div class="question-label" id="q1-2-label">How do you perceive ClickUp's license pricing relative to competitors in your market? <span class="required-mark">*</span></div><select id="q1-2"></select></div>
+      <div class="question"><div class="question-label" id="q1-3-label">When you add your implementation and services fees on top of ClickUp's license, how does the total cost land with customers? <span class="required-mark">*</span></div><select id="q1-3"></select></div>
+      <div class="question"><div class="question-label" id="q1-4-label">What is your average implementation fee for a standard ClickUp deployment?</div><select id="q1-4"></select></div>
+      <div class="question"><div class="question-label" id="q1-5-label">Do you feel pressure to reduce your services fees to make the total deal competitive?</div><select id="q1-5"></select></div>
+      <div class="question" id="q1-tech-wrap"><div class="question-label" id="q1-tech-label">Does the combined cost of ClickUp license plus your implementation fees create friction in deals you are involved in?</div><select id="q1-tech"></select></div>
+      <div class="question"><div class="question-label" id="q1-open-label">What would help you win more deals on price?</div><textarea id="q1-open"></textarea></div>
+      <div class="val-msg" id="val-1">Please answer the required questions before continuing.</div>
+      <div class="nav-wrap"><button class="btn-back" onclick="prevSection(1)" id="btn-back-1">← Back</button><button class="btn-next" onclick="nextSection(1)" id="btn-next-1">Continue →</button></div>
+    </div>
+
+    <!-- SECTION 2: TECHNICAL -->
+    <div class="form-section" id="sec-2">
+      <div class="section-header">
+        <div class="section-tag" id="s2-tag">Layer 2</div>
+        <div class="section-title" id="s2-title">Technical support</div>
+        <div class="section-desc" id="s2-desc">Tell us where we are falling short on the technical side and what would help most.</div>
+      </div>
+      <div class="question"><div class="question-label" id="q2-1-label">When you need technical help on an active deal, how quickly do you typically get support? <span class="required-mark">*</span></div><select id="q2-1"></select></div>
+      <div class="question"><div class="question-label" id="q2-2-label">Can your team demo ClickUp AI agents independently without SE support? <span class="required-mark">*</span></div><select id="q2-2"></select></div>
+      <div class="question"><div class="question-label" id="q2-3-label">Which technical area do you most need more support in? <span class="required-mark">*</span></div><select id="q2-3"></select></div>
+      <div class="question"><div class="question-label" id="q2-4-label">How would you rate the quality of technical support you have received from ClickUp overall?</div><div class="stars-wrap"><div class="star-row"><span class="star-row-label" id="q2-4-row">Technical support quality</span><div class="stars" id="stars-q2-4"></div></div></div></div>
+      <div class="question"><div class="question-label" id="q2-5-label">What is the one technical capability gap that costs you deals?</div><textarea id="q2-5"></textarea></div>
+      <div class="val-msg" id="val-2">Please answer the required questions before continuing.</div>
+      <div class="nav-wrap"><button class="btn-back" onclick="prevSection(2)" id="btn-back-2">← Back</button><button class="btn-next" onclick="nextSection(2)" id="btn-next-2">Continue →</button></div>
+    </div>
+
+    <!-- SECTION 3: COMMERCIAL -->
+    <div class="form-section" id="sec-3">
+      <div class="section-header">
+        <div class="section-tag" id="s3-tag">Layer 3</div>
+        <div class="section-title" id="s3-title">Commercial support</div>
+        <div class="section-desc" id="s3-desc">Tell us where ClickUp's sales team is falling short and what would accelerate your commercial results.</div>
+      </div>
+      <div class="question"><div class="question-label" id="q3-1-label">When you bring ClickUp a qualified opportunity, how responsive is the sales team? <span class="required-mark">*</span></div><select id="q3-1"></select></div>
+      <div class="question"><div class="question-label" id="q3-2-label">Do you feel ClickUp invests adequately in your growth as a partner? <span class="required-mark">*</span></div><select id="q3-2"></select></div>
+      <div class="question"><div class="question-label" id="q3-3-label">How clear is ClickUp's partner program structure and what you need to do to grow within it? <span class="required-mark">*</span></div><select id="q3-3"></select></div>
+      <div class="question"><div class="question-label" id="q3-4-label">Do you receive enough leads or pipeline support from ClickUp?</div><select id="q3-4"></select></div>
+      <div class="question"><div class="question-label" id="q3-5-label">What is the single biggest commercial blocker preventing you from selling more ClickUp?</div><textarea id="q3-5"></textarea></div>
+      <div class="val-msg" id="val-3">Please answer the required questions before continuing.</div>
+      <div class="nav-wrap"><button class="btn-back" onclick="prevSection(3)" id="btn-back-3">← Back</button><button class="btn-next" onclick="nextSection(3)" id="btn-next-3">Continue →</button></div>
+    </div>
+
+    <!-- SECTION 4: IMPULSO -->
+    <div class="form-section" id="sec-4">
+      <div class="section-header">
+        <div class="section-tag" id="s4-tag">Layer 4</div>
+        <div class="section-title" id="s4-title">IMPULSO — ClickUp's partner enablement hub for LATAM</div>
+        <div class="section-desc" id="s4-desc">IMPULSO is evolving beyond IER certification into a centralized hub for all partner enablement — AI guides, playbooks, video content, ROI tools, and battlecards. Your feedback shapes what we build next.</div>
+      </div>
+      <div class="question"><div class="question-label" id="q4-1-label">Are you aware that IMPULSO is being expanded beyond IER certification to include resources, playbooks, AI guides, and video content? <span class="required-mark">*</span></div><select id="q4-1"></select></div>
+      <div class="question">
+        <div class="question-label" id="q4-2-label">How valuable would each of the following content types be for your team? <span class="required-mark">*</span></div>
+        <div class="stars-wrap">
+          <div class="star-row"><span class="star-row-label" id="q4-row1">AI agent demo guides</span><div class="stars" id="stars-q4-1"></div></div>
+          <div class="star-row"><span class="star-row-label" id="q4-row2">Competitive battlecards</span><div class="stars" id="stars-q4-2"></div></div>
+          <div class="star-row"><span class="star-row-label" id="q4-row3">Customer-ready ROI calculators</span><div class="stars" id="stars-q4-3"></div></div>
+          <div class="star-row"><span class="star-row-label" id="q4-row4">Video walkthroughs of key use cases</span><div class="stars" id="stars-q4-4"></div></div>
+          <div class="star-row"><span class="star-row-label" id="q4-row5">Deal qualification playbooks</span><div class="stars" id="stars-q4-5"></div></div>
+        </div>
+      </div>
+      <div class="question"><div class="question-label" id="q4-3-label">How would you prefer to consume enablement content? <span class="required-mark">*</span></div><div class="multi-opts" id="q4-3-opts"></div></div>
+      <div class="question" id="q4-cert-wrap"><div class="question-label" id="q4-cert-label">Since completing the IER certification, has your team's ability to qualify deals improved?</div><select id="q4-cert"></select></div>
+      <div class="question"><div class="question-label" id="q4-cadence-label">Are the partner cadence calls covering topics that are relevant to your deals?</div><select id="q4-cadence"></select></div>
+      <div class="question"><div class="question-label" id="q4-open-label">What enablement topic should we prioritize in Q2?</div><textarea id="q4-open"></textarea></div>
+      <div class="val-msg" id="val-4">Please answer the required questions before continuing.</div>
+      <div class="nav-wrap"><button class="btn-back" onclick="prevSection(4)" id="btn-back-4">← Back</button><button class="btn-next" onclick="nextSection(4)" id="btn-next-4">Continue →</button></div>
+    </div>
+
+    <!-- SECTION 5: MARKETING -->
+    <div class="form-section" id="sec-5">
+      <div class="section-header">
+        <div class="section-tag" id="s5-tag">Layer 5</div>
+        <div class="section-title" id="s5-title">Marketing presence &amp; brand visibility</div>
+        <div class="section-desc" id="s5-desc">Help us understand how ClickUp shows up in your market and how it compares to competitors.</div>
+      </div>
+      <div class="question"><div class="question-label" id="q5-1-label">How visible is ClickUp's brand in your market compared to competitors? <span class="required-mark">*</span></div><select id="q5-1"></select></div>
+      <div class="question"><div class="question-label" id="q5-2-label">Which competitor do you most frequently lose deals to? <span class="required-mark">*</span></div><select id="q5-2"></select></div>
+      <div class="question"><div class="question-label" id="q5-3-label">When you lose to a competitor, what is the primary reason? <span class="required-mark">*</span></div><select id="q5-3"></select></div>
+      <div class="question"><div class="question-label" id="q5-4-label">How often does ClickUp's marketing activity in your market generate inbound interest for your business?</div><select id="q5-4"></select></div>
+      <div class="question"><div class="question-label" id="q5-5-label">Which marketing activities would most help you sell ClickUp in your market?</div><div class="multi-opts" id="q5-5-opts"></div></div>
+      <div class="question"><div class="question-label" id="q5-6-label">How do events like The Table and ACCELERATE impact your pipeline and customer conversations?</div><select id="q5-6"></select></div>
+      <div class="question"><div class="question-label" id="q5-open-label">What marketing support from ClickUp would most accelerate your sales?</div><textarea id="q5-open"></textarea></div>
+      <div class="val-msg" id="val-5">Please answer the required questions before continuing.</div>
+      <div class="nav-wrap"><button class="btn-back" onclick="prevSection(5)" id="btn-back-5">← Back</button><button class="btn-next" onclick="nextSection(5)" id="btn-next-5">Continue →</button></div>
+    </div>
+
+    <!-- SECTION 6: FIELD -->
+    <div class="form-section" id="sec-6">
+      <div class="section-header">
+        <div class="section-tag" id="s6-tag">Layer 6</div>
+        <div class="section-title" id="s6-title">Field presence &amp; on-site visits</div>
+        <div class="section-desc" id="s6-desc">Help us understand whether in-person engagement from ClickUp makes a difference in your market.</div>
+      </div>
+      <div class="question"><div class="question-label" id="q6-1-label">Has a ClickUp SE or sales representative visited your market or office in the last 6 months? <span class="required-mark">*</span></div><select id="q6-1"></select></div>
+      <div class="question"><div class="question-label" id="q6-2-label">When ClickUp visits your market in person, what is the impact on your business? <span class="required-mark">*</span></div><select id="q6-2"></select></div>
+      <div class="question"><div class="question-label" id="q6-3-label">How does ClickUp's field presence compare to competitors like Monday.com or Asana in your market?</div><select id="q6-3"></select></div>
+      <div class="question"><div class="question-label" id="q6-4-label">How frequently would you ideally want a ClickUp SE or sales representative in your market?</div><select id="q6-4"></select></div>
+      <div class="question"><div class="question-label" id="q6-5-label">Do in-person workshops like ACCELERATE influence your customers' decision to move forward with ClickUp?</div><select id="q6-5"></select></div>
+      <div class="question"><div class="question-label" id="q6-open-label">What would an ideal on-site visit or field engagement from ClickUp look like for your business?</div><textarea id="q6-open"></textarea></div>
+      <div class="val-msg" id="val-6">Please answer the required questions before continuing.</div>
+      <div class="nav-wrap"><button class="btn-back" onclick="prevSection(6)" id="btn-back-6">← Back</button><button class="btn-next" onclick="nextSection(6)" id="btn-next-6">Continue →</button></div>
+    </div>
+
+    <!-- SECTION 7: STRATEGIC -->
+    <div class="form-section" id="sec-7">
+      <div class="section-header">
+        <div class="section-tag" id="s7-tag">Layer 7</div>
+        <div class="section-title" id="s7-title">Your voice — unfiltered</div>
+        <div class="section-desc" id="s7-desc">These responses go directly to LATAM leadership. Please be honest.</div>
+      </div>
+      <div class="question"><div class="question-label" id="q7-1-label">If you could change one thing about how ClickUp supports your business, what would it be? <span class="required-mark">*</span></div><textarea id="q7-1"></textarea></div>
+      <div class="question"><div class="question-label" id="q7-2-label">Is there anything you want ClickUp leadership to know that you have not had the opportunity to say?</div><textarea id="q7-2"></textarea></div>
+      <div class="question"><div class="question-label" id="q7-3-label">Overall, how would you rate your experience as a ClickUp partner?</div><div class="stars-wrap"><div class="star-row"><span class="star-row-label" id="q7-3-row">Overall partner experience</span><div class="stars" id="stars-q7-3"></div></div></div></div>
+      <div class="val-msg" id="val-7">Please answer the required question before submitting.</div>
+      <div class="nav-wrap"><button class="btn-back" onclick="prevSection(7)" id="btn-back-7">← Back</button><button class="btn-submit" onclick="submitForm()" id="btn-submit-id">Submit feedback</button></div>
+    </div>
+
+  </div>
+
+  <div id="already-submitted" style="display:none;text-align:center;padding:4rem 2rem">
+    <div style="font-size:3rem;margin-bottom:1rem">🔒</div>
+    <h2 style="font-size:1.3rem;font-weight:500;color:var(--text);margin-bottom:0.5rem" id="already-title">Response already submitted</h2>
+    <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-top:0.5rem" id="already-body">You have already completed this survey on this device. Your feedback has been recorded. Thank you.</p>
+  </div>
+
+  <div class="success-wrap" id="success-wrap">
+    <div class="success-icon">✓</div>
+    <h2 id="success-title">Thank you for your feedback</h2>
+    <p id="success-body">Your input goes directly to Gerardo Díaz, Líder Técnico LATAM, and will shape the H2 2027 support plan. We will share a summary of key findings with all partners after analysis.</p>
+  </div>
+</div>
+
+<script>
+const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+let currentLang = 'en';
+let currentSection = 0;
+const starRatings = {};
+
+const ROLE_SECTIONS = {
+  sales:[0,1,3,4,5,6,7],
+  technical:[0,2,4,6,7],
+  both:[0,1,2,3,4,5,6,7],
+  management:[0,1,3,4,5,6,7]
+};
+
+const T = {
+  en:{
+    'h-title':'Partner Feedback — LATAM H2 2027',
+    'h-sub':'Your input shapes our support strategy for the rest of the year',
+    's0-tag':'About you','s0-title':"Let's start with a few basics",
+    's0-desc':'This survey is anonymous. We only collect your market segment and role so we can tailor the questions to what is most relevant for you.',
+    'q-market-label':'Your market segment','q-role-label':'Your role at your firm',
+    'q-role-hint':'We will tailor the questions based on your role',
+    's1-tag':'Layer 1','s1-title':'Pricing & deal economics','s1-desc':'Help us understand how pricing affects your ability to close deals in your market.',
+    'q1-1-label':'When a deal does not close, how often is price the primary reason?',
+    'q1-2-label':"How do you perceive ClickUp's license pricing relative to competitors in your market?",
+    'q1-3-label':'When you add your implementation and services fees on top of ClickUp\'s license, how does the total cost land with customers?',
+    'q1-4-label':'What is your average implementation fee for a standard ClickUp deployment?',
+    'q1-5-label':'Do you feel pressure to reduce your services fees to make the total deal competitive?',
+    'q1-tech-label':'Does the combined cost of ClickUp license plus your implementation fees create friction in deals you are involved in?',
+    'q1-open-label':'What would help you win more deals on price?',
+    's2-tag':'Layer 2','s2-title':'Technical support','s2-desc':'Tell us where we are falling short on the technical side and what would help most.',
+    'q2-1-label':'When you need technical help on an active deal, how quickly do you typically get support?',
+    'q2-2-label':'Can your team demo ClickUp AI agents independently without SE support?',
+    'q2-3-label':'Which technical area do you most need more support in?',
+    'q2-4-label':'How would you rate the quality of technical support you have received from ClickUp overall?',
+    'q2-4-row':'Technical support quality',
+    'q2-5-label':'What is the one technical capability gap that costs you deals?',
+    's3-tag':'Layer 3','s3-title':'Commercial support','s3-desc':"Tell us where ClickUp's sales team is falling short and what would accelerate your commercial results.",
+    'q3-1-label':'When you bring ClickUp a qualified opportunity, how responsive is the sales team?',
+    'q3-2-label':'Do you feel ClickUp invests adequately in your growth as a partner?',
+    'q3-3-label':"How clear is ClickUp's partner program structure and what you need to do to grow within it?",
+    'q3-4-label':'Do you receive enough leads or pipeline support from ClickUp?',
+    'q3-5-label':'What is the single biggest commercial blocker preventing you from selling more ClickUp?',
+    's4-tag':'Layer 4','s4-title':'IMPULSO — ClickUp\'s partner enablement hub for LATAM',
+    's4-desc':'IMPULSO is evolving beyond IER certification into a centralized hub for all partner enablement — AI guides, playbooks, video content, ROI tools, and battlecards.',
+    'q4-1-label':'Are you aware that IMPULSO is being expanded beyond IER certification to include resources, playbooks, AI guides, and video content?',
+    'q4-2-label':'How valuable would each of the following content types be for your team?',
+    'q4-row1':'AI agent demo guides','q4-row2':'Competitive battlecards','q4-row3':'Customer-ready ROI calculators','q4-row4':'Video walkthroughs of key use cases','q4-row5':'Deal qualification playbooks',
+    'q4-3-label':'How would you prefer to consume enablement content?',
+    'q4-cert-label':"Since completing the IER certification, has your team's ability to qualify deals improved?",
+    'q4-cadence-label':'Are the partner cadence calls covering topics that are relevant to your deals?',
+    'q4-open-label':'What enablement topic should we prioritize in Q2?',
+    's5-tag':'Layer 5','s5-title':'Marketing presence & brand visibility','s5-desc':'Help us understand how ClickUp shows up in your market and how it compares to competitors.',
+    'q5-1-label':"How visible is ClickUp's brand in your market compared to competitors?",
+    'q5-2-label':'Which competitor do you most frequently lose deals to?',
+    'q5-3-label':'When you lose to a competitor, what is the primary reason?',
+    'q5-4-label':"How often does ClickUp's marketing activity in your market generate inbound interest for your business?",
+    'q5-5-label':'Which marketing activities would most help you sell ClickUp in your market?',
+    'q5-6-label':'How do events like The Table and ACCELERATE impact your pipeline and customer conversations?',
+    'q5-open-label':'What marketing support from ClickUp would most accelerate your sales?',
+    's6-tag':'Layer 6','s6-title':'Field presence & on-site visits','s6-desc':'Help us understand whether in-person engagement from ClickUp makes a difference in your market.',
+    'q6-1-label':'Has a ClickUp SE or sales representative visited your market or office in the last 6 months?',
+    'q6-2-label':'When ClickUp visits your market in person, what is the impact on your business?',
+    'q6-3-label':'How does ClickUp\'s field presence compare to competitors like Monday.com or Asana in your market?',
+    'q6-4-label':'How frequently would you ideally want a ClickUp SE or sales representative in your market?',
+    'q6-5-label':"Do in-person workshops like ACCELERATE influence your customers' decision to move forward with ClickUp?",
+    'q6-open-label':'What would an ideal on-site visit or field engagement from ClickUp look like for your business?',
+    's7-tag':'Layer 7','s7-title':'Your voice — unfiltered','s7-desc':'These responses go directly to LATAM leadership. Please be honest.',
+    'q7-1-label':'If you could change one thing about how ClickUp supports your business, what would it be?',
+    'q7-2-label':'Is there anything you want ClickUp leadership to know that you have not had the opportunity to say?',
+    'q7-3-label':'Overall, how would you rate your experience as a ClickUp partner?',
+    'q7-3-row':'Overall partner experience',
+    'success-title':'Thank you for your feedback',
+    'success-body':'Your input goes directly to Gerardo Díaz, Líder Técnico LATAM, and will shape the H2 2027 support plan.',
+    'btn-submit-id':'Submit feedback',
+    'val-0':'Please select your market segment and role before continuing.',
+    'val-1':'Please answer the required questions before continuing.',
+    'val-2':'Please answer the required questions before continuing.',
+    'val-3':'Please answer the required questions before continuing.',
+    'val-4':'Please answer the required questions before continuing.',
+    'val-5':'Please answer the required questions before continuing.',
+    'val-6':'Please answer the required questions before continuing.',
+    'val-7':'Please answer the required question before submitting.',
+    'prog-start':'Getting started',
+    'btn-continue':'Continue →','btn-back-txt':'← Back',
+    'role-notice-sales':'Based on your sales role, we have focused your questions on pricing, commercial support, marketing, and field presence.',
+    'role-notice-technical':'Based on your technical role, we have focused your questions on technical support, enablement, and field presence.',
+    'role-notice-both':'Since you cover both sales and technical, you will see the full set of questions.',
+    'role-notice-management':'Based on your management role, we have focused your questions on commercial, strategic, and investment topics.',
+    'section-of':'Section'
+  },
+  pt:{
+    'h-title':'Feedback de Parceiros — LATAM H2 2027',
+    'h-sub':'Suas respostas moldam nossa estratégia de suporte para o resto do ano',
+    's0-tag':'Sobre você','s0-title':'Vamos começar com algumas informações básicas',
+    's0-desc':'Esta pesquisa é anônima. Coletamos apenas seu segmento de mercado e função para personalizar as perguntas. Suas respostas vão diretamente para Gerardo Díaz, Líder Técnico LATAM.',
+    'q-market-label':'Seu segmento de mercado','q-role-label':'Sua função na empresa',
+    'q-role-hint':'Personalizaremos as perguntas com base na sua função',
+    's1-tag':'Camada 1','s1-title':'Precificação e economia dos negócios','s1-desc':'Ajude-nos a entender como o preço afeta sua capacidade de fechar negócios no seu mercado.',
+    'q1-1-label':'Quando um negócio não fecha, com que frequência o preço é o motivo principal?',
+    'q1-2-label':'Como você percebe o preço da licença ClickUp em relação aos concorrentes no seu mercado?',
+    'q1-3-label':'Quando você adiciona suas taxas de implementação e serviços ao preço da licença ClickUp, como o custo total chega aos clientes?',
+    'q1-4-label':'Qual é a sua taxa média de implementação para um projeto padrão no ClickUp?',
+    'q1-5-label':'Você sente pressão para reduzir suas taxas de serviço para tornar o negócio total competitivo?',
+    'q1-tech-label':'O custo combinado da licença ClickUp mais suas taxas de implementação cria atrito nos negócios em que você está envolvido?',
+    'q1-open-label':'O que ajudaria você a fechar mais negócios em relação ao preço?',
+    's2-tag':'Camada 2','s2-title':'Suporte técnico','s2-desc':'Diga-nos onde estamos falhando no lado técnico e o que mais ajudaria.',
+    'q2-1-label':'Quando você precisa de ajuda técnica em um negócio ativo, com que rapidez normalmente recebe suporte?',
+    'q2-2-label':'Sua equipe consegue demonstrar os agentes de IA do ClickUp de forma independente, sem suporte de SE?',
+    'q2-3-label':'Em qual área técnica você mais precisa de suporte?',
+    'q2-4-label':'Como você avalia a qualidade do suporte técnico que recebeu do ClickUp em geral?',
+    'q2-4-row':'Qualidade do suporte técnico',
+    'q2-5-label':'Qual é a lacuna técnica que mais custa negócios para você?',
+    's3-tag':'Camada 3','s3-title':'Suporte comercial','s3-desc':'Diga-nos onde a equipe de vendas da ClickUp está falhando e o que aceleraria seus resultados comerciais.',
+    'q3-1-label':'Quando você traz uma oportunidade qualificada ao ClickUp, qual é a capacidade de resposta da equipe de vendas?',
+    'q3-2-label':'Você sente que o ClickUp investe adequadamente no seu crescimento como parceiro?',
+    'q3-3-label':'Qual é a clareza da estrutura do programa de parceiros do ClickUp e o que você precisa fazer para crescer nele?',
+    'q3-4-label':'Você recebe leads ou suporte de pipeline suficiente do ClickUp?',
+    'q3-5-label':'Qual é o maior obstáculo comercial que impede você de vender mais ClickUp?',
+    's4-tag':'Camada 4','s4-title':'IMPULSO — Hub de capacitação de parceiros ClickUp para LATAM',
+    's4-desc':'O IMPULSO está evoluindo além da certificação IER para um hub centralizado de capacitação — guias de IA, playbooks, conteúdo em vídeo, ferramentas de ROI e battlecards.',
+    'q4-1-label':'Você sabe que o IMPULSO está sendo expandido além da certificação IER para incluir recursos, playbooks, guias de IA e conteúdo em vídeo?',
+    'q4-2-label':'Qual seria o valor de cada um dos seguintes tipos de conteúdo para sua equipe?',
+    'q4-row1':'Guias de demonstração de agentes de IA','q4-row2':'Battlecards competitivos','q4-row3':'Calculadoras de ROI para clientes','q4-row4':'Tutoriais em vídeo de casos de uso','q4-row5':'Playbooks de qualificação de negócios',
+    'q4-3-label':'Como você prefere consumir conteúdo de capacitação?',
+    'q4-cert-label':'Desde que completou a certificação IER, a capacidade da sua equipe de qualificar negócios melhorou?',
+    'q4-cadence-label':'As chamadas de cadência de parceiros estão cobrindo tópicos relevantes para seus negócios?',
+    'q4-open-label':'Qual tópico de capacitação devemos priorizar no Q2?',
+    's5-tag':'Camada 5','s5-title':'Presença de marketing e visibilidade da marca','s5-desc':'Ajude-nos a entender como o ClickUp aparece no seu mercado e como se compara aos concorrentes.',
+    'q5-1-label':'Qual é a visibilidade da marca ClickUp no seu mercado em comparação com os concorrentes?',
+    'q5-2-label':'Para qual concorrente você perde negócios com mais frequência?',
+    'q5-3-label':'Quando você perde para um concorrente, qual é o motivo principal?',
+    'q5-4-label':'Com que frequência as atividades de marketing do ClickUp no seu mercado geram interesse inbound para o seu negócio?',
+    'q5-5-label':'Quais atividades de marketing mais ajudariam você a vender ClickUp no seu mercado?',
+    'q5-6-label':'Como eventos como The Table e ACCELERATE impactam seu pipeline e conversas com clientes?',
+    'q5-open-label':'Qual suporte de marketing do ClickUp mais aceleraria suas vendas?',
+    's6-tag':'Camada 6','s6-title':'Presença em campo e visitas presenciais','s6-desc':'Ajude-nos a entender se o engajamento presencial do ClickUp faz diferença no seu mercado.',
+    'q6-1-label':'Um SE ou representante de vendas do ClickUp visitou seu mercado ou escritório nos últimos 6 meses?',
+    'q6-2-label':'Quando o ClickUp visita seu mercado pessoalmente, qual é o impacto no seu negócio?',
+    'q6-3-label':'Como a presença em campo do ClickUp se compara a concorrentes como Monday.com ou Asana no seu mercado?',
+    'q6-4-label':'Com que frequência você idealmente gostaria de ter um SE ou representante de vendas do ClickUp no seu mercado?',
+    'q6-5-label':'Workshops presenciais como o ACCELERATE influenciam a decisão dos seus clientes de avançar com o ClickUp?',
+    'q6-open-label':'Como seria uma visita presencial ou engajamento de campo ideal do ClickUp para o seu negócio?',
+    's7-tag':'Camada 7','s7-title':'Sua voz — sem filtros','s7-desc':'Estas respostas vão diretamente para a liderança da LATAM. Por favor, seja honesto.',
+    'q7-1-label':'Se você pudesse mudar uma coisa sobre como o ClickUp apoia o seu negócio, o que seria?',
+    'q7-2-label':'Há algo que você quer que a liderança do ClickUp saiba e que você não teve a oportunidade de dizer?',
+    'q7-3-label':'No geral, como você avalia sua experiência como parceiro ClickUp?',
+    'q7-3-row':'Experiência geral como parceiro',
+    'success-title':'Obrigado pelo seu feedback',
+    'success-body':'Sua contribuição vai diretamente para Gerardo Díaz, Líder Técnico LATAM, e moldará o plano de suporte do H2 2027.',
+    'btn-submit-id':'Enviar feedback',
+    'val-0':'Por favor, selecione seu segmento de mercado e função antes de continuar.',
+    'val-1':'Por favor, responda as perguntas obrigatórias antes de continuar.',
+    'val-2':'Por favor, responda as perguntas obrigatórias antes de continuar.',
+    'val-3':'Por favor, responda as perguntas obrigatórias antes de continuar.',
+    'val-4':'Por favor, responda as perguntas obrigatórias antes de continuar.',
+    'val-5':'Por favor, responda as perguntas obrigatórias antes de continuar.',
+    'val-6':'Por favor, responda as perguntas obrigatórias antes de continuar.',
+    'val-7':'Por favor, responda a pergunta obrigatória antes de enviar.',
+    'prog-start':'Iniciando','btn-continue':'Continuar →','btn-back-txt':'← Voltar',
+    'role-notice-sales':'Com base no seu perfil comercial, focamos suas perguntas em preços, suporte comercial, marketing e presença de campo.',
+    'role-notice-technical':'Com base no seu perfil técnico, focamos suas perguntas em suporte técnico, capacitação e presença de campo.',
+    'role-notice-both':'Como você cobre vendas e técnico, você verá o conjunto completo de perguntas.',
+    'role-notice-management':'Com base no seu perfil de gestão, focamos suas perguntas em temas comerciais, estratégicos e de investimento.',
+    'section-of':'Seção'
+  },
+  es:{
+    'h-title':'Feedback de Socios — LATAM H2 2027',
+    'h-sub':'Tu aporte define nuestra estrategia de soporte para el resto del año',
+    's0-tag':'Sobre ti','s0-title':'Empecemos con algunas preguntas básicas',
+    's0-desc':'Esta encuesta es anónima. Solo recopilamos tu segmento de mercado y rol para personalizar las preguntas. Tus respuestas van directamente a Gerardo Díaz, Líder Técnico LATAM.',
+    'q-market-label':'Tu segmento de mercado','q-role-label':'Tu rol en la empresa',
+    'q-role-hint':'Adaptaremos las preguntas según tu rol',
+    's1-tag':'Capa 1','s1-title':'Precios y economía del negocio','s1-desc':'Ayúdanos a entender cómo el precio afecta tu capacidad de cerrar negocios en tu mercado.',
+    'q1-1-label':'Cuando un negocio no cierra, ¿con qué frecuencia el precio es la razón principal?',
+    'q1-2-label':'¿Cómo percibes el precio de la licencia de ClickUp en relación con los competidores en tu mercado?',
+    'q1-3-label':'Cuando agregas tus tarifas de implementación y servicios al precio de la licencia de ClickUp, ¿cómo reciben los clientes el costo total?',
+    'q1-4-label':'¿Cuál es tu tarifa promedio de implementación para un proyecto estándar de ClickUp?',
+    'q1-5-label':'¿Sientes presión para reducir tus tarifas de servicio para hacer el negocio total competitivo?',
+    'q1-tech-label':'¿El costo combinado de la licencia de ClickUp más tus tarifas de implementación crea fricción en los negocios en los que participas?',
+    'q1-open-label':'¿Qué te ayudaría a ganar más negocios en términos de precio?',
+    's2-tag':'Capa 2','s2-title':'Soporte técnico','s2-desc':'Dinos dónde estamos fallando en el lado técnico y qué ayudaría más.',
+    'q2-1-label':'Cuando necesitas ayuda técnica en un negocio activo, ¿con qué rapidez sueles recibir soporte?',
+    'q2-2-label':'¿Puede tu equipo demostrar los agentes de IA de ClickUp de forma independiente sin soporte de SE?',
+    'q2-3-label':'¿En qué área técnica necesitas más soporte?',
+    'q2-4-label':'¿Cómo calificarías la calidad del soporte técnico que has recibido de ClickUp en general?',
+    'q2-4-row':'Calidad del soporte técnico',
+    'q2-5-label':'¿Cuál es la brecha técnica que más te cuesta negocios?',
+    's3-tag':'Capa 3','s3-title':'Soporte comercial','s3-desc':'Dinos dónde el equipo de ventas de ClickUp está fallando y qué aceleraría tus resultados comerciales.',
+    'q3-1-label':'Cuando llevas a ClickUp una oportunidad calificada, ¿qué tan receptivo es el equipo de ventas?',
+    'q3-2-label':'¿Sientes que ClickUp invierte adecuadamente en tu crecimiento como socio?',
+    'q3-3-label':'¿Qué tan clara es la estructura del programa de socios de ClickUp y lo que necesitas hacer para crecer en él?',
+    'q3-4-label':'¿Recibes suficientes leads o soporte de pipeline de ClickUp?',
+    'q3-5-label':'¿Cuál es el mayor obstáculo comercial que te impide vender más ClickUp?',
+    's4-tag':'Capa 4','s4-title':'IMPULSO — Hub de habilitación de socios ClickUp para LATAM',
+    's4-desc':'IMPULSO está evolucionando más allá de la certificación IER hacia un hub centralizado de habilitación — guías de IA, playbooks, contenido en video, herramientas de ROI y battlecards.',
+    'q4-1-label':'¿Sabes que IMPULSO se está expandiendo más allá de la certificación IER para incluir recursos, playbooks, guías de IA y contenido en video?',
+    'q4-2-label':'¿Qué valor tendría cada uno de los siguientes tipos de contenido para tu equipo?',
+    'q4-row1':'Guías de demostración de agentes de IA','q4-row2':'Battlecards competitivos','q4-row3':'Calculadoras de ROI para clientes','q4-row4':'Tutoriales en video de casos de uso','q4-row5':'Playbooks de calificación de negocios',
+    'q4-3-label':'¿Cómo prefieres consumir contenido de habilitación?',
+    'q4-cert-label':'Desde que completaste la certificación IER, ¿ha mejorado la capacidad de tu equipo para calificar negocios?',
+    'q4-cadence-label':'¿Las llamadas de cadencia de socios están cubriendo temas relevantes para tus negocios?',
+    'q4-open-label':'¿Qué tema de habilitación debemos priorizar en Q2?',
+    's5-tag':'Capa 5','s5-title':'Presencia de marketing y visibilidad de marca','s5-desc':'Ayúdanos a entender cómo aparece ClickUp en tu mercado y cómo se compara con los competidores.',
+    'q5-1-label':'¿Qué tan visible es la marca ClickUp en tu mercado en comparación con los competidores?',
+    'q5-2-label':'¿A qué competidor pierdes negocios con más frecuencia?',
+    'q5-3-label':'Cuando pierdes ante un competidor, ¿cuál es la razón principal?',
+    'q5-4-label':'¿Con qué frecuencia las actividades de marketing de ClickUp en tu mercado generan interés inbound para tu negocio?',
+    'q5-5-label':'¿Qué actividades de marketing más te ayudarían a vender ClickUp en tu mercado?',
+    'q5-6-label':'¿Cómo impactan eventos como The Table y ACCELERATE en tu pipeline y conversaciones con clientes?',
+    'q5-open-label':'¿Qué soporte de marketing de ClickUp más aceleraría tus ventas?',
+    's6-tag':'Capa 6','s6-title':'Presencia en campo y visitas presenciales','s6-desc':'Ayúdanos a entender si el compromiso presencial de ClickUp marca la diferencia en tu mercado.',
+    'q6-1-label':'¿Ha visitado un SE o representante de ventas de ClickUp tu mercado u oficina en los últimos 6 meses?',
+    'q6-2-label':'Cuando ClickUp visita tu mercado en persona, ¿cuál es el impacto en tu negocio?',
+    'q6-3-label':'¿Cómo se compara la presencia en campo de ClickUp con competidores como Monday.com o Asana en tu mercado?',
+    'q6-4-label':'¿Con qué frecuencia idealmente querrías tener un SE o representante de ventas de ClickUp en tu mercado?',
+    'q6-5-label':'¿Los talleres presenciales como ACCELERATE influyen en la decisión de tus clientes de avanzar con ClickUp?',
+    'q6-open-label':'¿Cómo sería una visita presencial o compromiso de campo ideal de ClickUp para tu negocio?',
+    's7-tag':'Capa 7','s7-title':'Tu voz — sin filtros','s7-desc':'Estas respuestas van directamente a la dirección de LATAM. Por favor sé honesto.',
+    'q7-1-label':'Si pudieras cambiar una cosa sobre cómo ClickUp apoya tu negocio, ¿qué sería?',
+    'q7-2-label':'¿Hay algo que quieras que la dirección de ClickUp sepa y que no hayas tenido la oportunidad de decir?',
+    'q7-3-label':'En general, ¿cómo calificarías tu experiencia como socio de ClickUp?',
+    'q7-3-row':'Experiencia general como socio',
+    'success-title':'Gracias por tu feedback',
+    'success-body':'Tu aporte va directamente a Gerardo Díaz, Líder Técnico LATAM, y dará forma al plan de soporte H2 2027.',
+    'btn-submit-id':'Enviar feedback',
+    'val-0':'Por favor, selecciona tu segmento de mercado y rol antes de continuar.',
+    'val-1':'Por favor, responde las preguntas requeridas antes de continuar.',
+    'val-2':'Por favor, responde las preguntas requeridas antes de continuar.',
+    'val-3':'Por favor, responde las preguntas requeridas antes de continuar.',
+    'val-4':'Por favor, responde las preguntas requeridas antes de continuar.',
+    'val-5':'Por favor, responde las preguntas requeridas antes de continuar.',
+    'val-6':'Por favor, responde las preguntas requeridas antes de continuar.',
+    'val-7':'Por favor, responde la pregunta requerida antes de enviar.',
+    'prog-start':'Comenzando','btn-continue':'Continuar →','btn-back-txt':'← Volver',
+    'role-notice-sales':'Según tu rol comercial, hemos enfocado tus preguntas en precios, soporte comercial, marketing y presencia en campo.',
+    'role-notice-technical':'Según tu rol técnico, hemos enfocado tus preguntas en soporte técnico, habilitación y presencia en campo.',
+    'role-notice-both':'Como cubres ventas y técnico, verás el conjunto completo de preguntas.',
+    'role-notice-management':'Según tu rol de gestión, hemos enfocado tus preguntas en temas comerciales, estratégicos y de inversión.',
+    'section-of':'Sección'
+  }
+};
+
+const OPTIONS = {
+  market:{
+    en:['','Brazil','Rest of LATAM'],
+    pt:['','Brasil','Resto da LATAM'],
+    es:['','Brasil','Resto de LATAM']
+  },
+  role:{
+    en:['','Sales / Business Development','Technical / Implementation','Both — I cover sales and technical','Partner Principal / Management'],
+    pt:['','Vendas / Desenvolvimento de Negócios','Técnico / Implementação','Ambos — cubro vendas e técnico','Principal de Parceiro / Gestão'],
+    es:['','Ventas / Desarrollo de Negocio','Técnico / Implementación','Ambos — cubro ventas y técnico','Principal de Socio / Gestión']
+  },
+  q1_1:{
+    en:['','Rarely','Sometimes','Often','Almost always'],
+    pt:['','Raramente','Às vezes','Com frequência','Quase sempre'],
+    es:['','Raramente','A veces','Con frecuencia','Casi siempre']
+  },
+  q1_2:{
+    en:['','Very competitive','Competitive','Neutral','Expensive','Very expensive'],
+    pt:['','Muito competitivo','Competitivo','Neutro','Caro','Muito caro'],
+    es:['','Muy competitivo','Competitivo','Neutral','Caro','Muy caro']
+  },
+  q1_3:{
+    en:['','Customers accept it easily','Occasional pushback','Frequent pushback','It regularly kills deals'],
+    pt:['','Os clientes aceitam facilmente','Resistência ocasional','Resistência frequente','Frequentemente mata negócios'],
+    es:['','Los clientes lo aceptan fácilmente','Resistencia ocasional','Resistencia frecuente','Regularmente mata negocios']
+  },
+  q1_4:{
+    en:['','Under $5K','$5K–$15K','$15K–$30K','$30K–$50K','Over $50K'],
+    pt:['','Menos de $5K','$5K–$15K','$15K–$30K','$30K–$50K','Mais de $50K'],
+    es:['','Menos de $5K','$5K–$15K','$15K–$30K','$30K–$50K','Más de $50K']
+  },
+  q1_5:{
+    en:['','Never','Sometimes','Often','Always'],
+    pt:['','Nunca','Às vezes','Com frequência','Sempre'],
+    es:['','Nunca','A veces','Con frecuencia','Siempre']
+  },
+  q1_tech:{
+    en:['','Yes — it regularly comes up as a blocker','Sometimes — depends on the account','Rarely — customers focus on value not price','I am not involved in pricing conversations'],
+    pt:['','Sim — frequentemente surge como obstáculo','Às vezes — depende da conta','Raramente — os clientes focam em valor, não em preço','Não estou envolvido em conversas de preços'],
+    es:['','Sí — regularmente surge como un obstáculo','A veces — depende de la cuenta','Raramente — los clientes se centran en el valor, no en el precio','No participo en conversaciones de precios']
+  },
+  q2_1:{
+    en:['','Same day','1–2 days','3–5 days','Over a week','I do not know where to go for technical support'],
+    pt:['','No mesmo dia','1–2 dias','3–5 dias','Mais de uma semana','Não sei onde buscar suporte técnico'],
+    es:['','El mismo día','1–2 días','3–5 días','Más de una semana','No sé dónde obtener soporte técnico']
+  },
+  q2_2:{
+    en:['','Yes, confidently','Yes, with some gaps','No, we need support','We have not tried yet'],
+    pt:['','Sim, com confiança','Sim, com algumas lacunas','Não, precisamos de suporte','Ainda não tentamos'],
+    es:['','Sí, con confianza','Sí, con algunas brechas','No, necesitamos soporte','Aún no lo hemos intentado']
+  },
+  q2_3:{
+    en:['','AI / Agentic features','ClickUp product depth and use cases','Implementation methodology','Integration and API','Competitive positioning','Discovery and qualification','No major gap — we are well supported'],
+    pt:['','Recursos de IA / Agentes','Profundidade do produto ClickUp e casos de uso','Metodologia de implementação','Integração e API','Posicionamento competitivo','Discovery e qualificação','Sem lacuna significativa — somos bem suportados'],
+    es:['','Funciones de IA / Agentes','Profundidad del producto ClickUp y casos de uso','Metodología de implementación','Integración y API','Posicionamiento competitivo','Discovery y calificación','Sin brecha significativa — estamos bien apoyados']
+  },
+  q3_1:{
+    en:['','Very responsive — they move fast','Responsive','Slow','Very slow','I rarely bring opportunities directly to ClickUp'],
+    pt:['','Muito responsivo — agem rápido','Responsivo','Lento','Muito lento','Raramente levo oportunidades diretamente ao ClickUp'],
+    es:['','Muy receptivo — actúan rápido','Receptivo','Lento','Muy lento','Rara vez llevo oportunidades directamente a ClickUp']
+  },
+  q3_2:{
+    en:['','Yes, strongly','Yes, somewhat','Neutral','No, not enough','No, significantly underinvested'],
+    pt:['','Sim, fortemente','Sim, de alguma forma','Neutro','Não, insuficiente','Não, significativamente subinvestido'],
+    es:['','Sí, fuertemente','Sí, en cierta medida','Neutral','No, no suficiente','No, significativamente subinvertido']
+  },
+  q3_3:{
+    en:['','Very clear','Somewhat clear','Unclear','There is no clear structure I am aware of'],
+    pt:['','Muito claro','Relativamente claro','Pouco claro','Não há estrutura clara que eu conheça'],
+    es:['','Muy claro','Algo claro','Poco claro','No hay una estructura clara que yo conozca']
+  },
+  q3_4:{
+    en:['','Yes','Sometimes','Rarely','Never'],
+    pt:['','Sim','Às vezes','Raramente','Nunca'],
+    es:['','Sí','A veces','Raramente','Nunca']
+  },
+  q4_1:{
+    en:['','Yes, I know about the roadmap','I knew it existed but not the expansion plans','No, this is new to me'],
+    pt:['','Sim, conheço o roadmap','Sabia que existia, mas não dos planos de expansão','Não, isso é novidade para mim'],
+    es:['','Sí, conozco el roadmap','Sabía que existía pero no los planes de expansión','No, esto es nuevo para mí']
+  },
+  q4_cert:{
+    en:['','Significantly','Somewhat','No change yet','Too early to tell'],
+    pt:['','Significativamente','De alguma forma','Sem mudança ainda','Muito cedo para dizer'],
+    es:['','Significativamente','En cierta medida','Sin cambios aún','Muy pronto para decirlo']
+  },
+  q4_cadence:{
+    en:['','Always','Usually','Sometimes','Rarely','I have not attended a cadence call'],
+    pt:['','Sempre','Geralmente','Às vezes','Raramente','Não participei de uma chamada de cadência'],
+    es:['','Siempre','Generalmente','A veces','Raramente','No he asistido a una llamada de cadencia']
+  },
+  q5_1:{
+    en:['','Much more visible than competitors','Somewhat more visible','About the same','Less visible than competitors','Significantly less visible than competitors'],
+    pt:['','Muito mais visível que os concorrentes','Um pouco mais visível','Mais ou menos igual','Menos visível que os concorrentes','Significativamente menos visível que os concorrentes'],
+    es:['','Mucho más visible que los competidores','Algo más visible','Más o menos igual','Menos visible que los competidores','Significativamente menos visible que los competidores']
+  },
+  q5_2:{
+    en:['','Monday.com','Asana','Notion','Jira / Atlassian','Microsoft Project','Smartsheet','We rarely lose to a specific competitor','Other'],
+    pt:['','Monday.com','Asana','Notion','Jira / Atlassian','Microsoft Project','Smartsheet','Raramente perdemos para um concorrente específico','Outro'],
+    es:['','Monday.com','Asana','Notion','Jira / Atlassian','Microsoft Project','Smartsheet','Rara vez perdemos ante un competidor específico','Otro']
+  },
+  q5_3:{
+    en:['','Brand recognition — competitor is better known','Price — competitor is cheaper','Features — competitor has something we lack','Incumbent relationship — they were already there','Implementation complexity — ClickUp feels harder to adopt','Other'],
+    pt:['','Reconhecimento de marca — o concorrente é mais conhecido','Preço — o concorrente é mais barato','Funcionalidades — o concorrente tem algo que nos falta','Relacionamento estabelecido — já estavam lá','Complexidade de implementação — o ClickUp parece mais difícil de adotar','Outro'],
+    es:['','Reconocimiento de marca — el competidor es más conocido','Precio — el competidor es más barato','Funcionalidades — el competidor tiene algo que nos falta','Relación establecida — ya estaban ahí','Complejidad de implementación — ClickUp parece más difícil de adoptar','Otro']
+  },
+  q5_4:{
+    en:['','Regularly','Occasionally','Rarely','Never'],
+    pt:['','Regularmente','Ocasionalmente','Raramente','Nunca'],
+    es:['','Regularmente','Ocasionalmente','Raramente','Nunca']
+  },
+  q5_6:{
+    en:['','Significant positive impact','Some positive impact','Neutral','I have not attended one','Too early to measure'],
+    pt:['','Impacto positivo significativo','Algum impacto positivo','Neutro','Não participei de nenhum','Muito cedo para medir'],
+    es:['','Impacto positivo significativo','Algún impacto positivo','Neutral','No he asistido a ninguno','Muy pronto para medir']
+  },
+  q6_1:{
+    en:['','Yes, multiple times','Yes, once','No, but I would value it','No, and it is not a priority for me'],
+    pt:['','Sim, várias vezes','Sim, uma vez','Não, mas eu valorizaria','Não, e não é uma prioridade para mim'],
+    es:['','Sí, varias veces','Sí, una vez','No, pero lo valoraría','No, y no es una prioridad para mí']
+  },
+  q6_2:{
+    en:['','Significant — it directly accelerates deals','Positive — it builds confidence and relationship','Neutral — no measurable difference','We have not had a visit to assess'],
+    pt:['','Significativo — acelera diretamente os negócios','Positivo — constrói confiança e relacionamento','Neutro — sem diferença mensurável','Não tivemos uma visita para avaliar'],
+    es:['','Significativo — acelera directamente los negocios','Positivo — genera confianza y relación','Neutral — sin diferencia medible','No hemos tenido una visita para evaluar']
+  },
+  q6_3:{
+    en:['','ClickUp is more present','About the same','Competitors are more present','Competitors are significantly more present','I am not aware of competitor field presence'],
+    pt:['','O ClickUp está mais presente','Mais ou menos igual','Os concorrentes estão mais presentes','Os concorrentes estão significativamente mais presentes','Não tenho conhecimento da presença de campo dos concorrentes'],
+    es:['','ClickUp está más presente','Más o menos igual','Los competidores están más presentes','Los competidores están significativamente más presentes','No tengo conocimiento de la presencia en campo de los competidores']
+  },
+  q6_4:{
+    en:['','Monthly','Quarterly','Twice a year','Once a year','On-demand for specific deals only'],
+    pt:['','Mensalmente','Trimestralmente','Duas vezes por ano','Uma vez por ano','Sob demanda apenas para negócios específicos'],
+    es:['','Mensualmente','Trimestralmente','Dos veces al año','Una vez al año','Bajo demanda solo para negocios específicos']
+  },
+  q6_5:{
+    en:['','Yes — strongly','Yes — somewhat','Too early to measure','No measurable impact'],
+    pt:['','Sim — fortemente','Sim — de alguma forma','Muito cedo para medir','Sem impacto mensurável'],
+    es:['','Sí — fuertemente','Sí — en cierta medida','Muy pronto para medir','Sin impacto medible']
+  },
+  multiQ4:{
+    en:['Short videos under 5 min','Long-form written guides','Live sessions with SE','Interactive tools','Peer learning with other partners','1-on-1 coaching'],
+    pt:['Vídeos curtos de menos de 5 min','Guias escritos detalhados','Sessões ao vivo com SE','Ferramentas interativas','Aprendizado com outros parceiros','Coaching individual'],
+    es:['Videos cortos de menos de 5 min','Guías escritas detalladas','Sesiones en vivo con SE','Herramientas interactivas','Aprendizaje con otros socios','Coaching individual']
+  },
+  multiQ5:{
+    en:['Local events and workshops','Digital advertising in local market','Case studies in Spanish or Portuguese','Co-branded marketing materials','Executive thought leadership content','Competitive comparison content','Social media in local language'],
+    pt:['Eventos e workshops locais','Publicidade digital no mercado local','Estudos de caso em português ou espanhol','Materiais de marketing co-brandados','Conteúdo de liderança executiva','Conteúdo de comparação competitiva','Redes sociais no idioma local'],
+    es:['Eventos y talleres locales','Publicidad digital en el mercado local','Casos de estudio en español o portugués','Materiales de marketing co-branded','Contenido de liderazgo ejecutivo','Contenido de comparación competitiva','Redes sociales en idioma local']
+  }
+};
+
+function populateSelect(id, optKey){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const opts = OPTIONS[optKey][currentLang];
+  el.innerHTML = '';
+  opts.forEach((o,i)=>{
+    const opt = document.createElement('option');
+    opt.value = i===0 ? '' : o;
+    opt.textContent = o;
+    el.appendChild(opt);
+  });
+}
+
+function populateMulti(containerId, optKey){
+  const c = document.getElementById(containerId);
+  if(!c) return;
+  const opts = OPTIONS[optKey][currentLang];
+  const selected = Array.from(c.querySelectorAll('.multi-opt.selected')).map(el=>el.dataset.val);
+  c.innerHTML='';
+  opts.forEach(o=>{
+    const lbl = document.createElement('label');
+    lbl.className='multi-opt'+(selected.includes(o)?' selected':'');
+    lbl.dataset.val=o;
+    lbl.innerHTML=`<input type="checkbox" value="${o}"${selected.includes(o)?' checked':''}><span>${o}</span>`;
+    lbl.addEventListener('click',function(e){
+      e.preventDefault();
+      this.classList.toggle('selected');
+      this.querySelector('input').checked=this.classList.contains('selected');
+    });
+    c.appendChild(lbl);
+  });
+}
+
+function populateAll(){
+  populateSelect('q-market','market');
+  populateSelect('q-role','role');
+  populateSelect('q1-1','q1_1');
+  populateSelect('q1-2','q1_2');
+  populateSelect('q1-3','q1_3');
+  populateSelect('q1-4','q1_4');
+  populateSelect('q1-5','q1_5');
+  populateSelect('q1-tech','q1_tech');
+  populateSelect('q2-1','q2_1');
+  populateSelect('q2-2','q2_2');
+  populateSelect('q2-3','q2_3');
+  populateSelect('q3-1','q3_1');
+  populateSelect('q3-2','q3_2');
+  populateSelect('q3-3','q3_3');
+  populateSelect('q3-4','q3_4');
+  populateSelect('q4-1','q4_1');
+  populateSelect('q4-cert','q4_cert');
+  populateSelect('q4-cadence','q4_cadence');
+  populateSelect('q5-1','q5_1');
+  populateSelect('q5-2','q5_2');
+  populateSelect('q5-3','q5_3');
+  populateSelect('q5-4','q5_4');
+  populateSelect('q5-6','q5_6');
+  populateSelect('q6-1','q6_1');
+  populateSelect('q6-2','q6_2');
+  populateSelect('q6-3','q6_3');
+  populateSelect('q6-4','q6_4');
+  populateSelect('q6-5','q6_5');
+  populateMulti('q4-3-opts','multiQ4');
+  populateMulti('q5-5-opts','multiQ5');
+}
+
+function applyTranslations(){
+  const t = T[currentLang];
+  Object.keys(t).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.textContent=t[id];
+  });
+  document.querySelectorAll('[id^="btn-next-"]').forEach(b=>b.textContent=t['btn-continue']);
+  document.querySelectorAll('[id^="btn-back-"]').forEach(b=>b.textContent=t['btn-back-txt']);
+  const prog=document.getElementById('prog-label');
+  if(prog && prog.textContent===T[currentLang==='en'?'pt':'en']['prog-start']||prog.textContent===T['en']['prog-start']||prog.textContent===T['pt']['prog-start']||prog.textContent===T['es']['prog-start']){
+    prog.textContent=t['prog-start'];
+  }
+  updateRoleNoticeText();
+}
+
+function setLang(lang){
+  currentLang=lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  applyTranslations();
+  populateAll();
+}
+
+function updateRoleNoticeText(){
+  const role=document.getElementById('q-role').value;
+  const notice=document.getElementById('role-notice');
+  const t=T[currentLang];
+  const keyMap={sales:'role-notice-sales',technical:'role-notice-technical',both:'role-notice-both',management:'role-notice-management'};
+  if(role&&keyMap[role]){
+    notice.textContent=t[keyMap[role]];
+    notice.style.display='block';
+  } else {
+    notice.style.display='none';
+  }
+}
+
+function onRoleChange(){
+  updateRoleNoticeText();
+  const role=document.getElementById('q-role').value;
+  const q1tech=document.getElementById('q1-tech-wrap');
+  const q4cert=document.getElementById('q4-cert-wrap');
+  if(q1tech) q1tech.style.display=(role==='technical')?'block':'none';
+  if(q4cert) q4cert.style.display=(role==='technical'||role==='both')?'block':'none';
+}
+
+function getSections(){
+  const r=document.getElementById('q-role').value;
+  return ROLE_SECTIONS[r]||ROLE_SECTIONS['both'];
+}
+
+function updateProgress(idx){
+  const sections=getSections();
+  const pos=sections.indexOf(idx);
+  const pct=pos<0?0:Math.round(((pos+1)/sections.length)*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  const t=T[currentLang];
+  if(pos>=0) document.getElementById('prog-label').textContent=`${t['section-of']} ${pos+1} / ${sections.length}`;
+}
+
+function showSection(idx){
+  document.querySelectorAll('.form-section').forEach(s=>s.classList.remove('visible'));
+  const sec=document.getElementById('sec-'+idx);
+  if(sec) sec.classList.add('visible');
+  currentSection=idx;
+  updateProgress(idx);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function validateSection(idx){
+  const msg=document.getElementById('val-'+idx);
+  let valid=true;
+  if(idx===0){if(!document.getElementById('q-market').value||!document.getElementById('q-role').value)valid=false;}
+  if(idx===1){if(!document.getElementById('q1-1').value||!document.getElementById('q1-2').value||!document.getElementById('q1-3').value)valid=false;}
+  if(idx===2){if(!document.getElementById('q2-1').value||!document.getElementById('q2-2').value||!document.getElementById('q2-3').value)valid=false;}
+  if(idx===3){if(!document.getElementById('q3-1').value||!document.getElementById('q3-2').value||!document.getElementById('q3-3').value)valid=false;}
+  if(idx===4){if(!document.getElementById('q4-1').value||document.querySelectorAll('#q4-3-opts .multi-opt.selected').length===0)valid=false;}
+  if(idx===5){if(!document.getElementById('q5-1').value||!document.getElementById('q5-2').value||!document.getElementById('q5-3').value)valid=false;}
+  if(idx===6){if(!document.getElementById('q6-1').value||!document.getElementById('q6-2').value)valid=false;}
+  if(idx===7){if(!document.getElementById('q7-1').value.trim())valid=false;}
+  if(msg) msg.style.display=valid?'none':'block';
+  return valid;
+}
+
+function nextSection(from){
+  if(!validateSection(from))return;
+  const sections=getSections();
+  const pos=sections.indexOf(from);
+  if(pos<sections.length-1)showSection(sections[pos+1]);
+}
+
+function prevSection(from){
+  const sections=getSections();
+  const pos=sections.indexOf(from);
+  if(pos>0)showSection(sections[pos-1]);
+}
+
+function buildStars(cid,key){
+  const c=document.getElementById(cid);
+  if(!c)return;
+  starRatings[key]=0;
+  for(let s=1;s<=5;s++){
+    const el=document.createElement('span');
+    el.className='star';el.textContent='★';
+    el.onclick=()=>{starRatings[key]=s;paintStars(cid,s);};
+    el.onmouseover=()=>hoverStars(cid,s);
+    el.onmouseout=()=>paintStars(cid,starRatings[key]);
+    c.appendChild(el);
+  }
+}
+
+function hoverStars(cid,val){document.querySelectorAll('#'+cid+' .star').forEach((s,i)=>s.style.color=i<val?'#f5c518':'var(--text3)');}
+function paintStars(cid,val){document.querySelectorAll('#'+cid+' .star').forEach((s,i)=>s.style.color=i<val?'#f5c518':'var(--text3)');}
+
+function getMulti(cid){return Array.from(document.querySelectorAll('#'+cid+' .multi-opt.selected')).map(e=>e.dataset.val).join(', ');}
+
+function submitForm(){
+  if(!validateSection(7))return;
+  const payload={
+    timestamp:new Date().toISOString(),
+    language:currentLang,
+    market:document.getElementById('q-market').value,
+    role:document.getElementById('q-role').value,
+    pricing:{
+      price_as_reason:document.getElementById('q1-1').value,
+      license_perception:document.getElementById('q1-2').value,
+      total_cost_landing:document.getElementById('q1-3').value,
+      avg_impl_fee:document.getElementById('q1-4').value,
+      fee_pressure:document.getElementById('q1-5').value,
+      tech_friction:document.getElementById('q1-tech').value,
+      open:document.getElementById('q1-open').value
+    },
+    technical:{
+      support_speed:document.getElementById('q2-1').value,
+      ai_independence:document.getElementById('q2-2').value,
+      top_gap:document.getElementById('q2-3').value,
+      support_rating:starRatings['q2-4']||0,
+      open:document.getElementById('q2-5').value
+    },
+    commercial:{
+      sales_responsiveness:document.getElementById('q3-1').value,
+      partner_investment:document.getElementById('q3-2').value,
+      program_clarity:document.getElementById('q3-3').value,
+      lead_support:document.getElementById('q3-4').value,
+      open:document.getElementById('q3-5').value
+    },
+    impulso:{
+      expansion_awareness:document.getElementById('q4-1').value,
+      ai_guides:starRatings['q4-1']||0,
+      battlecards:starRatings['q4-2']||0,
+      roi_calc:starRatings['q4-3']||0,
+      video:starRatings['q4-4']||0,
+      playbooks:starRatings['q4-5']||0,
+      content_format:getMulti('q4-3-opts'),
+      ier_impact:document.getElementById('q4-cert').value,
+      cadence:document.getElementById('q4-cadence').value,
+      open:document.getElementById('q4-open').value
+    },
+    marketing:{
+      brand_visibility:document.getElementById('q5-1').value,
+      top_competitor:document.getElementById('q5-2').value,
+      loss_reason:document.getElementById('q5-3').value,
+      inbound_frequency:document.getElementById('q5-4').value,
+      activities:getMulti('q5-5-opts'),
+      events_impact:document.getElementById('q5-6').value,
+      open:document.getElementById('q5-open').value
+    },
+    field:{
+      visit_received:document.getElementById('q6-1').value,
+      visit_impact:document.getElementById('q6-2').value,
+      competitor_presence:document.getElementById('q6-3').value,
+      ideal_frequency:document.getElementById('q6-4').value,
+      accelerate_influence:document.getElementById('q6-5').value,
+      open:document.getElementById('q6-open').value
+    },
+    strategic:{
+      one_change:document.getElementById('q7-1').value,
+      leadership_message:document.getElementById('q7-2').value,
+      overall_rating:starRatings['q7-3']||0
+    }
+  };
+  if(SCRIPT_URL!=='YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'){
+    fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).catch(()=>{});
+  }
+  markAsSubmitted();
+  document.getElementById('form-wrap').style.display='none';
+  document.getElementById('success-wrap').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+buildStars('stars-q2-4','q2-4');
+buildStars('stars-q4-1','q4-1');
+buildStars('stars-q4-2','q4-2');
+buildStars('stars-q4-3','q4-3');
+buildStars('stars-q4-4','q4-4');
+buildStars('stars-q4-5','q4-5');
+buildStars('stars-q7-3','q7-3');
+populateAll();
+applyTranslations();
+document.getElementById('q1-tech-wrap').style.display='none';
+document.getElementById('q4-cert-wrap').style.display='none';
+
+const SUBMISSION_KEY = 'partner_feedback_submitted_h2_2027';
+function checkAlreadySubmitted(){
+  try {
+    if(localStorage.getItem(SUBMISSION_KEY)){
+      document.getElementById('form-wrap').style.display='none';
+      document.getElementById('success-wrap').style.display='none';
+      document.getElementById('already-submitted').style.display='block';
+    }
+  } catch(e){}
+}
+function markAsSubmitted(){
+  try { localStorage.setItem(SUBMISSION_KEY, new Date().toISOString()); } catch(e){}
+}
+checkAlreadySubmitted();
+</script>
+</body>
+</html>
